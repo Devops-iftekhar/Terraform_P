@@ -2,7 +2,10 @@ module "resource_group" {
   source = "../../modules/azurerm_resource_group"
   rgs    = var.rgs
 }
-
+module "resource_group" {
+  source = "../../modules/azurerm_resource_group"
+  rg2    = var.rg2
+}
 module "virtual_network" {
   depends_on = [module.resource_group]
   source     = "../../modules/azurerm_virtual_network"
